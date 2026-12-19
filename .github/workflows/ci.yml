@@ -1,0 +1,29 @@
+name: Linux DevOps CI Pipeline
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Check Bash syntax
+        run: bash -n scripts/deploy.sh
+
+      - name: Run deployment tests
+        run: bash tests/test_deploy.sh
+
+      - name: Verify deployment
+        run: test -f deployment/index.html
+
+      - name: Pipeline completed
+        run: echo "Linux DevOps CI pipeline successful!"        
+
